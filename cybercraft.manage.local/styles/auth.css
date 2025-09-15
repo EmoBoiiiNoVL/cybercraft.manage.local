@@ -1,0 +1,70 @@
+.auth-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f9f9f9;
+}
+
+.login-box {
+    border: 1px solid #ccc;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    background-color: white;
+    width: 400px;
+}
+
+.login-box label {
+    display: block; /* Делаем label блочным элементом, чтобы он занимал всю ширину */
+    margin-bottom: 5px;
+    font-weight: bold;
+    text-align: left; /* Выравниваем текст label по левому краю */
+}
+
+.login-box input[type="text"],
+.login-box input[type="password"],
+.login-box input[type="tel"],  /* Добавляем стили для input[type="tel"] */
+.login-box input[type="email"],  /* Добавляем стили для input[type="email"] */
+.login-box select {             /* Добавляем стили для select */
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+.login-box input[type="text"]:focus,
+.login-box input[type="password"]:focus,
+.login-box input[type="tel"]:focus, /* Добавляем стили для focus input[type="tel"] */
+.login-box input[type="email"]:focus, /* Добавляем стили для focus input[type="email"] */
+.login-box select:focus {            /* Добавляем стили для focus select */
+    outline: none;
+    border-color: #00d9fc;
+    box-shadow: 0 0 5px rgba(0, 217, 252, 0.5);
+}
+
+.login-box input[type="submit"] {
+    background-color: #00d9fc;
+    color: #1f1a20;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'CyberCraftFont', sans-serif;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+.login-box input[type="submit"]:hover {
+    background-color: #00b8d1;
+}
+
+.error {
+    color: red;
+    margin-bottom: 15px;
+}

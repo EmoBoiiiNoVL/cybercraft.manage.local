@@ -1,0 +1,74 @@
+.calendar {
+
+}
+
+
+.calendar table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.calendar th, .calendar td {
+    /*border: 0px solid #ccc;*/
+    padding: 8px;
+    text-align: center;
+}
+
+.current-date {
+    background-color: #00d8fa; /* Цвет фона */
+    border-radius: 50%; /* Делаем круг */
+    display: flex; /* Используем flexbox для центрирования текста */
+    justify-content: center; /* Центрируем по горизонтали */
+    align-items: center; /* Центрируем по вертикали */
+    width: 1em; /* Фиксированная ширина и высота для круглого выделения */
+    height: 1em;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.calendar-container {
+    float: left;
+    margin-right: 20px; /* Отступ справа от календаря */
+    margin-left: 20px;
+}
+
+.container {
+    display: flex;
+    align-items: flex-start; /* Выравнивание по верхнему краю */ /*  Убираем свойство justify-content */
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between; /* Равномерно распределяем элементы по горизонтали */
+    align-items: center; /* Выравниваем элементы по вертикали */
+}
+
+.calendar-header h3 {
+    display: inline-block; /* Чтобы h3 не занимал всю ширину */
+}
+
+.calendar-header button {
+    float: left; /* Левая кнопка слева */
+}
+
+.calendar-header button:last-of-type {
+    float: right; /* Правая кнопка справа */
+}
+
+.calendar-header button {
+    background-color: #00d8fa; /* Цвет фона кнопки */
+    color: #1f1a20; /* Цвет текста на кнопке */
+    border: none; /* Убираем стандартную рамку */
+    padding: 10px 20px; /* Добавляем отступы внутри кнопки */
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 4px 2px;
+    cursor: pointer; /* Меняем курсор при наведении на кнопку */
+    border-radius: 5px; /* Скругление углов (опционально) */
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.calendar-header button:hover {
+    background-color: #2698a8; /* Цвет фона при наведении */
+}

@@ -1,0 +1,152 @@
+.dashboard-container {
+    display: flex;
+    width: 100%;
+    box-sizing: border-box;
+    max-width: 2000px;
+    margin: 20px auto;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.production-info {
+    display: flex;
+    flex-direction: row;
+    width: auto;
+    margin: 0;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.in-progress {
+    position: relative;
+    margin-right: 0px;
+    width: 95%;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+    border-radius: 15px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.completed {
+    width: 20%; /* Ширина по содержимому */
+    flex-shrink: 0;
+    margin-left: 20px;
+    margin-right: 20px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+    border-radius: 5%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1f1a20;
+    padding: 10px 15px;
+    border-bottom: none; /* Убрали border-bottom */
+}
+
+.completed .table-header {
+    padding: 10px; /*  Убрали лишние отступы */
+}
+
+.table-header h2 {
+    margin: 0;
+    font-size: 1.2em;
+    color: #ffffff;
+}
+
+.table-content {
+    width: auto;
+    padding: 15px;
+    background-color: #fff;
+}
+
+.completed .table-content {
+    padding: 0 10px 10px; /* Убрали лишние отступы */
+}
+
+
+.in-progress table, .completed table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.completed table {
+    width: auto; /*  Растягиваем таблицу на всю ширину контейнера */
+}
+
+.in-progress th, .in-progress td {
+    text-align: center;
+    vertical-align: middle;
+    padding: 9px;
+}
+
+.completed th, .completed td {
+    text-align: center;
+    vertical-align: middle;
+    padding: 9px 30px; /* Увеличиваем отступы */
+}
+
+.in-progress th:first-child, .completed th:first-child {
+    width: 20%;
+}
+
+.in-progress th:not(:first-child), .completed th:not(:first-child) {
+    width: 20%;
+}
+
+
+#addProductBtn {
+    background-color: #00d8fa;
+    color: #1f1a20;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+#addProductBtn:hover{
+    background-color: #2698a8;
+}
+
+.in-progress thead tr{ /* Добавляем линию */
+    position: relative;
+}
+
+/*  Линия под заголовком */
+.in-progress thead tr::after {
+    content: '';
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 0;
+    height: 1px;
+    background-color: #ccc;
+}
+
+.completed thead tr{ /* Добавляем линию */
+    position: relative;
+}
+
+/*  Линия под заголовком */
+.completed thead tr::after {
+    content: '';
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 0;
+    height: 1px;
+    background-color: #ccc;
+}

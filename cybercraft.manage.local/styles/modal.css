@@ -1,0 +1,531 @@
+.modal.show {
+    display: block;
+    opacity: 1;
+    transform: scale(1);
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 5% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 600px; /* Увеличиваем максимальную ширину для таблицы */
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="date"],
+.form-group input[type="number"],
+.form-group input[type="password"],
+.form-group textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+/* Стили для таблицы материалов (и в окне добавления, и в окне редактирования) */
+#materialsTable th,
+#materialsTable td,
+#editMaterialsTable th,
+#editMaterialsTable td {
+    padding: 8px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+#materialsTable th,
+#editMaterialsTable th {
+    background-color: #f0f0f0;
+}
+
+#materialsTable select,
+#editMaterialsTable select {
+    width: 100%;
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    z-index: 1002;
+    position: relative;
+}
+
+#materialsTable input[type="number"],
+#editMaterialsTable input[type="number"] {
+    width: 100%;
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+/* Кнопки в таблице */
+#materialsTable button,
+#editMaterialsTable button {
+    padding: 6px 10px;
+    background-color: #f44336; /* Красный цвет для удаления */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+#materialsTable button:hover,
+#editMaterialsTable button:hover {
+    background-color: #d32f2f;
+}
+
+/* Кнопки "Удалить" в таблице материалов */
+#addProductModal #materialsTable button,
+#editProductModal #materialsTable button,
+#addProductModal #editMaterialsTable button,
+#editProductModal #editMaterialsTable button {
+    padding: 6px 10px;
+    background-color: #f44336; /* Красный цвет для удаления */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-family: 'CyberCraftFont', sans-serif; /* Добавляем шрифт, чтобы не наследовался из general.css */
+}
+
+#addProductModal #materialsTable button:hover,
+#editProductModal #materialsTable button:hover,
+#addProductModal #editMaterialsTable button:hover,
+#editProductModal #editMaterialsTable button:hover {
+    background-color: #d32f2f;
+}
+
+/* Кнопка "Добавить материал" */
+#addProductModal button[type="button"] {
+    padding: 8px 12px;
+    background-color: #00d9fc; /* Зеленый цвет для добавления */
+    color: #1f1a20;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+#addProductModal button[type="button"]:hover {
+    background-color: #00b8d1;
+}
+
+.close-modal {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 3;
+    border: none;
+    cursor: pointer;
+    background: transparent;
+    margin: 0;
+    border: 0;
+    color: white;
+    font-size: 24px;
+    padding: 3px;
+}
+
+.modal-content::before {
+    content: '';
+    display: block;
+    height: 44px;
+}
+
+/* Кнопка "Добавить продукт" */
+#addProductModal button[type="submit"] {
+    padding: 10px 20px;
+    background-color: #00d9fc;
+    color: #1f1a20;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+    box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+#addProductModal button[type="submit"]:hover {
+    background-color: #2698a8;
+}
+
+/* Дополнительные стили для улучшения внешнего вида */
+.form-group label {
+    font-weight: bold;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1001;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4);
+    padding-top: 60px;
+}
+
+.modal.show {
+    display: block;
+    opacity: 1;
+    transform: scale(1);
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 5% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 400px;
+    border-radius: 15px;
+    /*overflow: hidden;*/
+    position: relative;
+    display: flex; /* Добавляем Flexbox */
+    flex-direction: column; /* Располагаем элементы в столбик */
+}
+
+.form-group {
+    margin-bottom: 15px; /* Добавляем отступ между группами полей */
+}
+
+.form-group label {
+    display: block; /* Чтобы label занимал всю ширину */
+    margin-bottom: 5px;   /* Отступ между label и input */
+}
+
+/* Стилизуем input с типом text и password */
+.form-group input[type="text"],
+.form-group input[type="password"] {
+    width: 100%;         /* Input занимает всю ширину контейнера */
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* Важно! Чтобы padding не увеличивал общую ширину */
+}
+
+.form-group-horizontal {
+    display: flex; /* Flexbox для строки */
+    align-items: center; /* Выравнивание по вертикали */
+    margin-bottom: 10px; /* Отступ снизу */
+}
+
+.form-group-horizontal label {
+    width: 40%; /* Ширина для label */
+    text-align: right; /* Выравнивание текста по правому краю */
+    padding-right: 10px; /* Отступ справа от label */
+}
+.form-group-horizontal select,
+.form-group-horizontal input[type="text"],
+.form-group-horizontal input[type="tel"],
+.form-group-horizontal input[type="email"],
+.form-group-horizontal input[type="date"],
+.form-group-horizontal input[type="number"] {
+    width: 60%; /* Ширина для input */
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.form-group-horizontal input[type="file"] {
+    width: 60%; /* Ширина для input */
+    padding: 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+#addProductModal textarea {
+    width: 100%; /* или, возможно, width: calc(100% - 16px); */
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    resize: vertical; /* Разрешить изменять высоту */
+    font-family: sans-serif;
+    font-size: 14px;
+}
+
+.close-modal {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 3;
+    border: none;
+    cursor: pointer;
+    /* Сбрасываем стили span */
+    display: block; /* или inline-block, если нужен строчный элемент */
+    background: transparent; /* Убираем возможный фон */
+    /* Сбрасываем паддинги */
+    margin: 0; /* Сбрасываем margin */
+    border: 0; /*  Сбрасываем border */
+    color: white;
+    font-size: 24px; /*  Увеличиваем размер шрифта */
+    padding: 3px; /* Увеличиваем отступы */
+}
+
+#clientDetailsModal .close { /* Или #clientDetailsModal .close-modal, если вы выбрали 1 вариант*/
+    /* ... другие стили */
+    color: black;  /*  Изменено на black */
+}
+
+.modal-content h2 {
+    background-color: #000;
+    color: #fff;
+    padding: 10px 20px;
+    margin: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    border-radius: 5px 5px 0 0;
+    box-sizing: border-box;
+    z-index: 2; /*  Убедимся, что заголовок выше */
+}
+
+/* Добавляем псевдоэлемент ::before, чтобы сдвинуть контент вниз */
+.modal-content::before {
+    content: '';
+    display: block;
+    height: 44px; /* Высота заголовка (подберите нужное значение) */
+}
+
+#modalChangePasswordForm button {
+    padding: 10px 20px;
+    background-color: #00d8fa;
+    color: #1f1a20;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+    box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+#modalChangePasswordForm button:hover {
+    background-color: #2698a8;
+}
+
+#modalChangePasswordForm button:focus {
+    outline: none;
+}
+
+/* Стили для модального окна истории изменений */
+#orderHistoryModal {
+    position: fixed;
+    z-index: 1; /* Или больше, если нужно, чтобы модальное окно было поверх других элементов */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.4); /* Полупрозрачный фон */
+}
+
+#orderHistoryModal .modal-content {
+    background-color: #fefefe;
+    margin: 5% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 600px;
+    border-radius: 5px; /*  Закругленные углы */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2); /*  Тень */
+}
+
+#orderHistoryModal .close-modal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 20px;
+    color: #aaa;
+    cursor: pointer;
+}
+
+#clientDetailsModal .modal-content {
+    text-align: center; /*  Центрируем текст внутри модального окна */
+}
+
+#clientDetailsModal h2 {
+    margin-bottom: 10px;  /*  Отступ снизу от заголовка */
+}
+
+#orderHistoryModal table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px; /*  Отступ сверху от заголовка */
+}
+
+#orderHistoryModal th, #orderHistoryModal td {
+    padding: 8px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+#orderHistoryModal th {
+    background-color: #f0f0f0;
+}
+
+.add-button-container {
+    margin-top: 20px; /* Отступ СВЕРХУ */
+    margin-bottom: 5px; /* Отступ СНИЗУ (до таблицы) */
+    padding-right: 20px; /* Небольшой отступ от правого края, если нужно*/
+    text-align: right; /* <<< Выравнивает содержимое (кнопку) по правому краю */
+}
+
+#addOrderBtn {
+    padding: 8px 15px;
+    cursor: pointer;
+}
+
+/* Стили для модального окна материалов */
+#materialsModal .modal-content {
+    max-width: 500px; /* Увеличиваем максимальную ширину */
+}
+
+#materialsModal .modal-body {
+    padding: 20px;
+}
+
+#materialsModal .form-group-horizontal {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+#materialsModal .form-group-horizontal label {
+    width: 60%; /* Увеличиваем ширину label */
+    text-align: right;
+    padding-right: 10px;
+}
+
+#materialsModal .form-group-horizontal input[type="number"] {
+    width: 40%; /* Уменьшаем ширину input */
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+#materialsModal button[type="submit"] {
+    padding: 10px 20px;
+    background-color: #00d9fc;
+    color: #1f1a20;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#materialsModal button[type="submit"]:hover {
+    background-color: #2698a8;
+}
+
+#materialsModal .material-item {
+    margin-bottom: 10px; /* Отступ между элементами списка */
+}
+
+#materialsModal .material-item label {
+    display: block; /* Занимать всю ширину */
+    margin-bottom: 5px; /* Отступ от input */
+}
+
+#materialsModal .material-item input[type="checkbox"] {
+    margin-right: 5px; /* Отступ от текста */
+}
+
+#materialsModal .material-item input[type="number"] {
+    width: 50px; /* Ширина поля для количества */
+}
+
+#materialsList {
+    max-height: 300px; /* Максимальная высота списка */
+    overflow-y: auto; /* Добавляем вертикальную прокрутку */
+}
+
+/* Стили для модального окна редактирования профиля */
+#editProfileModal .modal-content {
+    max-width: 400px; /* Подстрой ширину под свой дизайн */
+}
+
+#editProfileModal .modal-header {
+    background-color: #000; /* Цвет заголовка, как в других модальных окнах */
+    color: #fff;
+    padding: 10px 20px;
+    margin: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    border-radius: 5px 5px 0 0;
+    box-sizing: border-box;
+    z-index: 2;
+}
+
+#editProfileModal .modal-content::before {
+    content: '';
+    display: block;
+    height: 44px; /* Высота заголовка */
+}
+
+#editProfileModal .form-group {
+    margin-bottom: 15px;
+}
+
+#editProfileModal .form-group label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+#editProfileModal .form-group input[type="text"],
+#editProfileModal .form-group input[type="email"],
+#editProfileModal .form-group input[type="tel"] {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+#editProfileModal button[type="submit"] {
+    padding: 10px 20px;
+    background-color: #00d9fc; /* Цвет кнопки, как в других модальных окнах */
+    color: #1f1a20;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+    box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+#editProfileModal button[type="submit"]:hover {
+    background-color: #2698a8;
+}
